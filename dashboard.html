@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .navbar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #welcome {
+            font-size: 1.8rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .logout-btn:active {
+            transform: translateY(0);
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        .manager-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .manager-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .manager-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            border: none;
+            background: #eef1ff;
+            color: #4a4a4a;
+            padding: 0.85rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 6px 18px rgba(102, 126, 234, 0.35);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .manager-card {
+            background: white;
+            border: 1px solid #ececff;
+            border-radius: 16px;
+            padding: 1.2rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1rem;
+        }
+
+        .manager-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-field label {
+            color: #555;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            border: 1px solid #d7ddff;
+            border-radius: 10px;
+            padding: 0.75rem 0.85rem;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: #fbfcff;
+            font-family: inherit;
+        }
+
+        .form-field textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.72rem 1.05rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.93rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.35);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .classes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 0.6rem;
+        }
+
+        .classes-list li {
+            background: linear-gradient(135deg, #eef1ff 0%, #f7f3ff 100%);
+            border-radius: 12px;
+            padding: 0.75rem 0.9rem;
+            color: #3c3c3c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.93rem;
+        }
+
+        .classes-list li i {
+            color: #667eea;
+            margin-right: 0.45rem;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 0.6rem;
+        }
+
+        .course-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .course-card {
+            background: linear-gradient(140deg, #f6f8ff 0%, #ffffff 100%);
+            border: 1px solid #dbe3ff;
+            border-radius: 14px;
+            padding: 1rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            border-color: #9fb1ff;
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .course-card h4 {
+            color: #2f3452;
+            margin-bottom: 0.45rem;
+            font-size: 1.05rem;
+        }
+
+        .course-card p {
+            color: #5f678a;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .course-meta {
+            margin-top: 0.65rem;
+            color: #4f5f8f;
+            font-size: 0.86rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #4CAF50;
+            border-radius: 10px;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .progress-text {
+            display: block;
+            margin-top: 0.45rem;
+            font-size: 0.85rem;
+            color: #2b6a34;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            color: #7a7a7a;
+            background: #f8f9ff;
+            border: 1px dashed #cfd7ff;
+            border-radius: 12px;
+            padding: 0.8rem 0.9rem;
+            font-size: 0.92rem;
+        }
+
+        .status-msg {
+            margin-top: 0.75rem;
+            font-size: 0.92rem;
+            min-height: 1.1rem;
+            color: #4f5f8f;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .welcome-card h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .welcome-card p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.3s; }
+        .feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .feature-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            #welcome {
+                font-size: 1.5rem;
+            }
+
+            .welcome-section {
+                flex-direction: column;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="navbar">
+            <div class="welcome-section">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 id="welcome">Bienvenue</h2>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="manager-header">
+                <h2><i class="fas fa-school"></i> Gestionnaire Scolaire</h2>
+                <p>Organisez les classes et les cours depuis une interface unique.</p>
+            </div>
+
+            <div class="tabs">
+                <button id="tabClassesBtn" class="tab-btn active" onclick="switchTab('classes')">
+                    <i class="fas fa-users"></i> Gestion des Classes
+                </button>
+                <button id="tabCoursBtn" class="tab-btn" onclick="switchTab('cours')">
+                    <i class="fas fa-book"></i> Gestion des Cours
+                </button>
+            </div>
+
+            <div id="tabClasses" class="tab-panel active">
+                <div class="manager-card">
+                    <h3><i class="fas fa-plus-circle"></i> Ajouter une classe</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="nom_classe">Nom de la classe</label>
+                            <input id="nom_classe" type="text" placeholder="Ex: Terminale A">
+                        </div>
+                        <div class="form-field">
+                            <label for="niveau_classe">Niveau</label>
+                            <input id="niveau_classe" type="text" placeholder="Ex: Lycée">
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="ajouterClasse()">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                    <div id="msg_status" class="status-msg"></div>
+                </div>
+
+                <div class="manager-card">
+                    <h3><i class="fas fa-list"></i> Classes existantes</h3>
+                    <ul id="classesList" class="classes-list"></ul>
+                </div>
+            </div>
+
+            <div id="tabCours" class="tab-panel">
+                <div class="manager-card">
+                    <h3><i class="fas fa-book-medical"></i> Ajouter un cours</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="coursTitre">Titre du cours</label>
+                            <input id="coursTitre" type="text" placeholder="Ex: Mathématiques">
+                        </div>
+                        <div class="form-field">
+                            <label for="coursClasse">Classe</label>
+                            <select id="coursClasse">
+                                <option value="">Sélectionner une classe</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom: 0.9rem;">
+                        <label for="coursDescription">Description</label>
+                        <textarea id="coursDescription" placeholder="Décrivez brièvement le contenu du cours..."></textarea>
+                    </div>
+                    <button class="action-btn" onclick="ajouterCours()">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                    <div id="coursMsg" class="status-msg"></div>
+                </div>
+
+                <div class="manager-card">
+                    <h3><i class="fas fa-list"></i> Cours existants</h3>
+                    <div id="coursList" class="course-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        const nom = localStorage.getItem("user_nom");
+        const proxy = "https://corsproxy.io/?";
+        const webhook = "https://fusion-ai-api.medifus.dev/webhooks/webhook-qd3mnrrawhy5clbtk5b68gz5/gestion";
+        const CLASSES_TABLE = "classes";
+        const COURS_TABLE = "cours";
+        const classes = [];
+        const cours = [];
+
+        function removeInvisibleChars(text) {
+            return String(text || "")
+                .replace(/[\u200B-\u200D\uFEFF]/g, "")
+                .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
+        }
+
+        function sanitizeForSql(text) {
+            return removeInvisibleChars(text).replace(/'/g, "''").trim();
+        }
+
+        function buildDefaultModules(description) {
+            const cleanDescription = removeInvisibleChars(description || "").trim();
+
+            return [
+                {
+                    ordre: 1,
+                    nom: "Introduction",
+                    contenu: `## Introduction\n\n${cleanDescription || "Presentation generale du cours."}`
+                },
+                {
+                    ordre: 2,
+                    nom: "Concepts Cles",
+                    contenu: "## Concepts Cles\n\n- Definition du sujet\n- Notions essentielles\n- Points d'attention"
+                },
+                {
+                    ordre: 3,
+                    nom: "Cas Pratique",
+                    contenu: "## Cas Pratique\n\nMettez en application les notions sur un exemple concret relie a la classe." 
+                },
+                {
+                    ordre: 4,
+                    nom: "Quiz de validation",
+                    contenu: "## Quiz de validation\n\n1. Quelle est l'idee principale du cours ?\n2. Donnez un exemple concret.\n3. Comment appliquer ce concept en situation reelle ?"
+                }
+            ];
+        }
+
+        function buildStructuredCourse(row) {
+            const modules = buildDefaultModules(row.description);
+
+            return {
+                id_du_cours: row.id ?? "ID_POSTGRES",
+                titre: row.titre,
+                description: row.description,
+                classe_id: row.classe_id,
+                total_etapes: modules.length,
+                progression_actuelle: 0,
+                modules
+            };
+        }
+
+        function parseStructuredContent(rawContent) {
+            if (!rawContent) return null;
+
+            if (typeof rawContent === "object") {
+                return rawContent;
+            }
+
+            if (typeof rawContent !== "string") {
+                return null;
+            }
+
+            try {
+                const parsed = JSON.parse(rawContent);
+                return typeof parsed === "object" && parsed ? parsed : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function normalizeCourseRow(row) {
+            const parsed = parseStructuredContent(row?.contenu) || {};
+            const modules = Array.isArray(row?.modules)
+                ? row.modules
+                : Array.isArray(parsed.modules)
+                    ? parsed.modules
+                    : buildDefaultModules(row?.description || "");
+
+            const totalEtapes = Number((row?.total_etapes ?? parsed.total_etapes ?? modules.length) || 0);
+            const progressionActuelle = Math.max(
+                0,
+                Math.min(
+                    Number(row?.progression_actuelle ?? parsed.progression_actuelle ?? 0) || 0,
+                    totalEtapes || modules.length
+                )
+            );
+            const denominator = totalEtapes || modules.length || 1;
+            const progression = Math.round((progressionActuelle / denominator) * 100);
+
+            return {
+                id: row?.id ?? parsed.id_du_cours ?? null,
+                id_du_cours: row?.id ?? parsed.id_du_cours ?? null,
+                titre: row?.titre ?? row?.titre_cours ?? parsed.titre ?? "Cours",
+                description: row?.description ?? parsed.description ?? "",
+                classeId: row?.classe_id ?? parsed.classe_id ?? null,
+                contenu: row?.contenu ?? "",
+                total_etapes: totalEtapes || modules.length,
+                progression_actuelle: progressionActuelle,
+                progression,
+                modules
+            };
+        }
+
+        if (!nom) window.location.href = "login.html";
+        document.getElementById("welcome").innerText = "Bonjour, " + nom + " 👋";
+
+        function sendWebhookEvent(event, payload = {}) {
+            return fetch(proxy + webhook, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    event,
+                    ...payload,
+                    user: nom,
+                    source: "PFE_Application",
+                    timestamp: new Date().toISOString()
+                })
+            });
+        }
+
+        async function loadClassesFromDb() {
+            const msgStatus = document.getElementById("msg_status");
+
+            try {
+                const { data, error } = await supabase
+                    .from(CLASSES_TABLE)
+                    .select("*")
+                    .order("id", { ascending: true });
+
+                if (error) {
+                    throw error;
+                }
+
+                classes.length = 0;
+                (data || []).forEach((row) => {
+                    classes.push({
+                        id: row.id,
+                        nom: row.nom_classe ?? row.nom ?? "Classe",
+                        niveau: row.niveau ?? ""
+                    });
+                });
+
+                renderClasses();
+                renderCours();
+            } catch (error) {
+                console.error("Erreur chargement classes:", error);
+                msgStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Impossible de charger les classes depuis la DB';
+            }
+        }
+
+        async function insertClasseInDb(nomClasse, niveau) {
+            // Try common schema names used in small school apps.
+            const attempts = [
+                { nom_classe: nomClasse, niveau: niveau },
+                { nom: nomClasse, niveau: niveau }
+            ];
+
+            let lastError = null;
+
+            for (const payload of attempts) {
+                const { data, error } = await supabase
+                    .from(CLASSES_TABLE)
+                    .insert(payload)
+                    .select("*")
+                    .single();
+
+                if (!error) {
+                    return data;
+                }
+
+                lastError = error;
+            }
+
+            throw lastError || new Error("Insertion classe impossible");
+        }
+
+        async function loadCoursFromDb() {
+            const coursMsg = document.getElementById("coursMsg");
+
+            try {
+                const { data, error } = await supabase
+                    .from(COURS_TABLE)
+                    .select("*")
+                    .order("id", { ascending: true });
+
+                if (error) {
+                    throw error;
+                }
+
+                cours.length = 0;
+                (data || []).forEach((row) => {
+                    cours.push(normalizeCourseRow(row));
+                });
+
+                renderCours();
+            } catch (error) {
+                console.error("Erreur chargement cours:", error);
+                coursMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Impossible de charger les cours depuis la DB';
+            }
+        }
+
+        async function insertCoursInDb(titre, description, classeSelectionnee, structuredCourse) {
+            // Primary payload for current schema: cours(titre, description, classe_id, contenu).
+            const attempts = [
+                {
+                    titre: titre,
+                    description: description,
+                    classe_id: classeSelectionnee?.id ?? null,
+                    contenu: JSON.stringify(structuredCourse),
+                    total_etapes: structuredCourse.total_etapes,
+                    progression_actuelle: structuredCourse.progression_actuelle,
+                    modules: structuredCourse.modules
+                },
+                {
+                    titre: titre,
+                    description: description,
+                    classe_id: classeSelectionnee?.id ?? null,
+                    contenu: JSON.stringify(structuredCourse),
+                    total_etapes: structuredCourse.total_etapes,
+                    progression_actuelle: structuredCourse.progression_actuelle
+                },
+                {
+                    titre: titre,
+                    description: description,
+                    classe_id: classeSelectionnee?.id ?? null,
+                    contenu: JSON.stringify(structuredCourse)
+                },
+                {
+                    titre_cours: titre,
+                    description: description,
+                    classe_id: classeSelectionnee?.id ?? null
+                },
+                {
+                    titre: titre,
+                    description: description,
+                    classe: classeSelectionnee?.nom || ""
+                }
+            ];
+
+            let lastError = null;
+
+            for (const payload of attempts) {
+                const { data, error } = await supabase
+                    .from(COURS_TABLE)
+                    .insert(payload)
+                    .select("*")
+                    .single();
+
+                if (!error) {
+                    return data;
+                }
+
+                lastError = error;
+            }
+
+            throw lastError || new Error("Insertion cours impossible");
+        }
+
+        function switchTab(tab) {
+            const isClasses = tab === "classes";
+            document.getElementById("tabClasses").classList.toggle("active", isClasses);
+            document.getElementById("tabCours").classList.toggle("active", !isClasses);
+            document.getElementById("tabClassesBtn").classList.toggle("active", isClasses);
+            document.getElementById("tabCoursBtn").classList.toggle("active", !isClasses);
+
+            const tabEvent = isClasses ? "classe" : "cours";
+            sendWebhookEvent(tabEvent, { action: "tab_click" }).catch(err => console.error("Webhook error:", err));
+        }
+
+        function renderClasses() {
+            const listEl = document.getElementById("classesList");
+            const selectEl = document.getElementById("coursClasse");
+
+            listEl.innerHTML = "";
+            selectEl.innerHTML = '<option value="">Sélectionner une classe</option>';
+
+            if (classes.length === 0) {
+                listEl.innerHTML = '<li class="empty-state">Aucune classe ajoutée pour le moment.</li>';
+                return;
+            }
+
+            classes.forEach((classe, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `<span><i class="fas fa-graduation-cap"></i>${classe.nom}</span><strong>${classe.niveau}</strong>`;
+                listEl.appendChild(li);
+
+                const option = document.createElement("option");
+                option.value = String(index);
+                option.textContent = `${classe.nom} (${classe.niveau})`;
+                selectEl.appendChild(option);
+            });
+        }
+
+        function renderCours() {
+            const listEl = document.getElementById("coursList");
+            listEl.innerHTML = "";
+
+            if (cours.length === 0) {
+                listEl.innerHTML = '<div class="empty-state">Aucun cours ajouté pour le moment.</div>';
+                return;
+            }
+
+            cours.forEach((item) => {
+                const classeAssociee = classes.find((c) => String(c.id) === String(item.classeId));
+                const classeLabel = classeAssociee
+                    ? `${classeAssociee.nom}${classeAssociee.niveau ? ` (${classeAssociee.niveau})` : ""}`
+                    : "Classe non définie";
+                const safeProgress = Math.max(0, Math.min(item.progression || 0, 100));
+
+                const card = document.createElement("a");
+                card.className = "course-link";
+                card.href = `course.html?id=${encodeURIComponent(item.id_du_cours || item.id)}`;
+                card.innerHTML = `
+                    <div class="course-card">
+                        <h4><i class="fas fa-book-open"></i> ${item.titre}</h4>
+                        <p>${item.description || "Description non disponible."}</p>
+                        <div class="course-meta">
+                            <span>${classeLabel}</span>
+                            <span>${item.progression_actuelle}/${item.total_etapes} etapes</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${safeProgress}%"></div>
+                        </div>
+                        <span class="progress-text">${safeProgress}% complete</span>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        async function ajouterClasse() {
+            const nomClasse = document.getElementById("nom_classe").value.trim();
+            const niveau = document.getElementById("niveau_classe").value.trim();
+            const msgStatus = document.getElementById("msg_status");
+
+            if (!nomClasse || !niveau) {
+                alert("Veuillez remplir tous les champs");
+                return;
+            }
+
+            try {
+                const row = await insertClasseInDb(nomClasse, niveau);
+                const nouvelleClasse = {
+                    id: row?.id,
+                    nom: row?.nom_classe ?? row?.nom ?? nomClasse,
+                    niveau: row?.niveau ?? niveau
+                };
+
+                classes.push(nouvelleClasse);
+                renderClasses();
+
+                const response = await sendWebhookEvent("classe", {
+                    action: "insert",
+                    nom_classe: nomClasse,
+                    niveau: niveau,
+                    user: nom || "Sabir Essaad"
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    document.getElementById("nom_classe").value = "";
+                    document.getElementById("niveau_classe").value = "";
+                    msgStatus.innerHTML = `<i class="fas fa-check-circle"></i> ${result.msg || "Classe ajoutée avec succès !"}`;
+                } else {
+                    msgStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Erreur lors de l\'ajout';
+                    alert("Erreur lors de l'ajout");
+                }
+            } catch (error) {
+                console.error("Erreur:", error);
+                msgStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> Impossible de contacter le serveur';
+                alert("Impossible de contacter le serveur");
+            }
+        }
+
+        async function ajouterCours() {
+            const titre = sanitizeForSql(document.getElementById("coursTitre").value);
+            const description = sanitizeForSql(document.getElementById("coursDescription").value);
+            const classeIndex = document.getElementById("coursClasse").value;
+            const coursMsg = document.getElementById("coursMsg");
+
+            if (!titre || !description || classeIndex === "") {
+                alert("Veuillez remplir tous les champs");
+                return;
+            }
+
+            const classeSelectionnee = classes[Number(classeIndex)];
+            const structuredCourse = buildStructuredCourse({
+                id: "ID_POSTGRES",
+                titre,
+                description,
+                classe_id: classeSelectionnee?.id ?? null
+            });
+
+            try {
+                const row = await insertCoursInDb(titre, description, classeSelectionnee, structuredCourse);
+                const nouveauCours = normalizeCourseRow({
+                    ...row,
+                    id: row?.id,
+                    titre: row?.titre ?? row?.titre_cours ?? titre,
+                    description: row?.description ?? description,
+                    classe_id: row?.classe_id ?? classeSelectionnee?.id ?? null,
+                    contenu: row?.contenu ?? JSON.stringify({
+                        ...structuredCourse,
+                        id_du_cours: row?.id ?? "ID_POSTGRES",
+                        classe_id: row?.classe_id ?? classeSelectionnee?.id ?? null,
+                        titre: row?.titre ?? row?.titre_cours ?? titre,
+                        description: row?.description ?? description
+                    })
+                });
+
+                cours.push(nouveauCours);
+                renderCours();
+
+                const response = await sendWebhookEvent("cours", {
+                    action: "insert",
+                    titre_cours: titre,
+                    description: description,
+                    classe: classeSelectionnee?.nom || "",
+                    niveau: classeSelectionnee?.niveau || "",
+                    user: nom || "Sabir Essaad"
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    document.getElementById("coursTitre").value = "";
+                    document.getElementById("coursDescription").value = "";
+                    document.getElementById("coursClasse").value = "";
+                    coursMsg.innerHTML = `<i class="fas fa-check-circle"></i> ${result.msg || "Cours ajouté avec succès !"}`;
+                } else {
+                    coursMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Erreur lors de l\'ajout';
+                    alert("Erreur lors de l'ajout");
+                }
+            } catch (error) {
+                console.error("Erreur:", error);
+                coursMsg.innerHTML = '<i class="fas fa-exclamation-circle"></i> Impossible de contacter le serveur';
+                alert("Impossible de contacter le serveur");
+            }
+        }
+
+        loadClassesFromDb();
+        loadCoursFromDb();
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        window.switchTab = switchTab;
+        window.ajouterClasse = ajouterClasse;
+        window.ajouterCours = ajouterCours;
+        window.logout = logout;
+    </script>
+</body>
+
+</html>

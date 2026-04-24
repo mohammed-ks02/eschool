@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture du cours</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-start: #f0f7ff;
+            --bg-end: #f8f4ff;
+            --panel: #ffffff;
+            --text-primary: #253047;
+            --text-secondary: #54607a;
+            --line: #d9e2ff;
+            --accent: #2f7f4f;
+            --accent-soft: #e8f5ec;
+        }
+
+        body {
+            font-family: "Segoe UI", "Roboto", sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(150deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text-primary);
+            padding: 1rem;
+        }
+
+        .wrapper {
+            width: min(980px, 100%);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .header {
+            background: var(--panel);
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            padding: 1rem;
+            box-shadow: 0 10px 26px rgba(34, 48, 82, 0.1);
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .progress-wrapper {
+            margin-top: 0.8rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f8;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #43a047, #66bb6a);
+            transition: width 0.3s ease;
+        }
+
+        .progress-info {
+            margin-top: 0.45rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .module-list {
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .module-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1rem;
+            box-shadow: 0 7px 18px rgba(18, 26, 44, 0.08);
+            scroll-margin-top: 12px;
+        }
+
+        .module-card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .module-card .module-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            color: #5f6f89;
+            background: #f1f5ff;
+            border-radius: 999px;
+            padding: 0.2rem 0.55rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .module-card.read {
+            border-color: #b6dfc4;
+            background: linear-gradient(160deg, #ffffff 0%, #f7fff9 100%);
+        }
+
+        .module-content {
+            white-space: pre-wrap;
+            line-height: 1.55;
+            color: #39455f;
+        }
+
+        .chapter-counter {
+            margin-top: 0.55rem;
+            font-size: 0.88rem;
+            color: #5d6c88;
+            font-weight: 600;
+        }
+
+        .actions {
+            position: sticky;
+            bottom: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0.75rem;
+            backdrop-filter: blur(4px);
+            display: flex;
+            gap: 0.6rem;
+            justify-content: flex-end;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 0.65rem 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .next-btn {
+            background: #2f7f4f;
+            color: white;
+        }
+
+        .back-btn {
+            background: #edf2ff;
+            color: #32406b;
+        }
+
+        .state-msg {
+            margin-top: 0.6rem;
+            font-size: 0.86rem;
+            color: #596680;
+        }
+
+        @media (max-width: 700px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <section class="header">
+            <h1 id="courseTitle">Chargement...</h1>
+            <p id="courseDescription"></p>
+            <div class="progress-wrapper">
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="progressInfo" class="progress-info">0% complete</div>
+            </div>
+            <p id="stateMsg" class="state-msg"></p>
+        </section>
+
+        <section id="modulesContainer" class="module-list"></section>
+
+        <div class="actions">
+            <button class="back-btn" onclick="window.location.href='dashboard.html'">Retour au dashboard</button>
+            <button class="back-btn" id="prevModuleBtn">Chapitre precedent</button>
+            <button class="next-btn" id="nextModuleBtn">Module suivant</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        const COURS_TABLE = "cours";
+        const params = new URLSearchParams(window.location.search);
+        const courseId = params.get("id");
+
+        let currentCourse = null;
+        let readModules = new Set();
+        let currentModuleIndex = 0;
+
+        const titleEl = document.getElementById("courseTitle");
+        const descEl = document.getElementById("courseDescription");
+        const modulesContainer = document.getElementById("modulesContainer");
+        const progressFill = document.getElementById("progressFill");
+        const progressInfo = document.getElementById("progressInfo");
+        const stateMsg = document.getElementById("stateMsg");
+        const nextModuleBtn = document.getElementById("nextModuleBtn");
+        const prevModuleBtn = document.getElementById("prevModuleBtn");
+
+        function removeInvisibleChars(text) {
+            return String(text || "")
+                .replace(/[\u200B-\u200D\uFEFF]/g, "")
+                .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
+        }
+
+        function sanitizeForSql(text) {
+            return removeInvisibleChars(text).replace(/'/g, "''").trim();
+        }
+
+        function buildDefaultModules(description) {
+            const cleanDescription = removeInvisibleChars(description || "").trim();
+            return [
+                {
+                    ordre: 1,
+                    nom: "Introduction",
+                    contenu: `## Introduction\n\n${cleanDescription || "Presentation generale du cours."}`
+                },
+                {
+                    ordre: 2,
+                    nom: "Concepts Cles",
+                    contenu: "## Concepts Cles\n\n- Definition du sujet\n- Notions essentielles\n- Points d'attention"
+                },
+                {
+                    ordre: 3,
+                    nom: "Cas Pratique",
+                    contenu: "## Cas Pratique\n\nAppliquez les notions sur un exercice concret en contexte classe."
+                },
+                {
+                    ordre: 4,
+                    nom: "Quiz de validation",
+                    contenu: "## Quiz de validation\n\n1. Resumez l'idee principale.\n2. Donnez un exemple.\n3. Quel est le benefice de cette approche ?"
+                }
+            ];
+        }
+
+        function parseStructuredContent(rawContent) {
+            if (!rawContent) return null;
+            if (typeof rawContent === "object") return rawContent;
+            if (typeof rawContent !== "string") return null;
+
+            try {
+                const parsed = JSON.parse(rawContent);
+                return typeof parsed === "object" && parsed ? parsed : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function normalizeCourseRow(row) {
+            const parsed = parseStructuredContent(row?.contenu) || {};
+            const modules = Array.isArray(row?.modules)
+                ? row.modules
+                : Array.isArray(parsed.modules)
+                    ? parsed.modules
+                    : buildDefaultModules(row?.description || parsed.description || "");
+
+            const totalEtapes = Number((row?.total_etapes ?? parsed.total_etapes ?? modules.length) || 0);
+            const progressionActuelle = Math.max(
+                0,
+                Math.min(Number(row?.progression_actuelle ?? parsed.progression_actuelle ?? 0) || 0, totalEtapes || modules.length)
+            );
+
+            return {
+                id_du_cours: row?.id ?? parsed.id_du_cours ?? null,
+                titre: row?.titre ?? row?.titre_cours ?? parsed.titre ?? "Cours",
+                description: row?.description ?? parsed.description ?? "",
+                classe_id: row?.classe_id ?? parsed.classe_id ?? null,
+                total_etapes: totalEtapes || modules.length,
+                progression_actuelle: progressionActuelle,
+                modules,
+                rawContent: parsed
+            };
+        }
+
+        function computeProgressPercent(modulesLus, totalModules) {
+            const safeTotal = Math.max(1, Number(totalModules) || 1);
+            return Math.round((Number(modulesLus) / safeTotal) * 100);
+        }
+
+        function updateProgressUi() {
+            const total = currentCourse.total_etapes || currentCourse.modules.length || 1;
+            const lus = readModules.size;
+            const percent = computeProgressPercent(lus, total);
+
+            progressFill.style.width = `${percent}%`;
+            progressInfo.textContent = `${percent}% complete (${lus}/${total} modules lus)`;
+
+            prevModuleBtn.disabled = currentModuleIndex <= 0;
+            nextModuleBtn.disabled = currentModuleIndex >= total - 1;
+        }
+
+        async function persistProgress() {
+            const total = currentCourse.total_etapes || currentCourse.modules.length || 1;
+            const modulesLus = readModules.size;
+            const percent = computeProgressPercent(modulesLus, total);
+
+            const structuredPayload = {
+                id_du_cours: currentCourse.id_du_cours,
+                titre: sanitizeForSql(currentCourse.titre),
+                description: sanitizeForSql(currentCourse.description),
+                classe_id: currentCourse.classe_id,
+                total_etapes: total,
+                progression_actuelle: modulesLus,
+                modules: currentCourse.modules.map((m) => ({
+                    ordre: m.ordre,
+                    nom: sanitizeForSql(m.nom),
+                    contenu: sanitizeForSql(m.contenu)
+                }))
+            };
+
+            const attempts = [
+                {
+                    progression_actuelle: modulesLus,
+                    total_etapes: total,
+                    progression: percent,
+                    contenu: JSON.stringify(structuredPayload)
+                },
+                {
+                    progression: percent,
+                    contenu: JSON.stringify(structuredPayload)
+                },
+                {
+                    contenu: JSON.stringify(structuredPayload)
+                }
+            ];
+
+            let saved = false;
+            let lastError = null;
+
+            for (const payload of attempts) {
+                const { error } = await supabase
+                    .from(COURS_TABLE)
+                    .update(payload)
+                    .eq("id", currentCourse.id_du_cours);
+
+                if (!error) {
+                    saved = true;
+                    break;
+                }
+
+                lastError = error;
+            }
+
+            if (saved) {
+                stateMsg.textContent = `Progression sauvegardee: ${percent}%`;
+            } else {
+                stateMsg.textContent = "La progression est visible localement mais la sauvegarde DB a echoue.";
+                console.error("Erreur sauvegarde progression:", lastError);
+            }
+        }
+
+        function markModuleRead(index, { save = true } = {}) {
+            if (index < 0 || index >= (currentCourse?.modules?.length || 0)) return;
+            if (readModules.has(index)) return;
+
+            readModules.add(index);
+            updateProgressUi();
+
+            if (save) {
+                persistProgress();
+            }
+        }
+
+        function renderCurrentModule(course) {
+            modulesContainer.innerHTML = "";
+            const total = course.total_etapes || course.modules.length || 1;
+            const module = course.modules[currentModuleIndex];
+            const isRead = readModules.has(currentModuleIndex);
+
+            if (!module) {
+                modulesContainer.innerHTML = '<article class="module-card"><h2>Module indisponible</h2><div class="module-content">Aucun contenu trouve pour ce chapitre.</div></article>';
+                return;
+            }
+
+            const card = document.createElement("article");
+            card.className = `module-card ${isRead ? "read" : ""}`;
+            card.innerHTML = `
+                <h2>${module.ordre}. ${module.nom}</h2>
+                <span class="module-status">${isRead ? "Lu" : "Non lu"}</span>
+                <div class="chapter-counter">Chapitre ${currentModuleIndex + 1} / ${total}</div>
+                <div class="module-content">${removeInvisibleChars(module.contenu)}</div>
+            `;
+
+            modulesContainer.appendChild(card);
+            updateProgressUi();
+        }
+
+        function goToModule(index, { markRead = false } = {}) {
+            const total = currentCourse?.total_etapes || currentCourse?.modules?.length || 0;
+            if (!total) return;
+
+            const target = Math.max(0, Math.min(index, total - 1));
+            currentModuleIndex = target;
+
+            if (markRead) {
+                markModuleRead(target, { save: true });
+            }
+
+            renderCurrentModule(currentCourse);
+        }
+
+        async function loadCourse() {
+            if (!courseId) {
+                titleEl.textContent = "Cours introuvable";
+                descEl.textContent = "Aucun identifiant de cours n'a ete fourni dans l'URL.";
+                nextModuleBtn.disabled = true;
+                prevModuleBtn.disabled = true;
+                return;
+            }
+
+            const { data, error } = await supabase
+                .from(COURS_TABLE)
+                .select("*")
+                .eq("id", courseId)
+                .single();
+
+            if (error || !data) {
+                titleEl.textContent = "Cours introuvable";
+                descEl.textContent = "Le cours demande n'existe pas ou n'est pas accessible.";
+                nextModuleBtn.disabled = true;
+                prevModuleBtn.disabled = true;
+                console.error("Erreur chargement cours:", error);
+                return;
+            }
+
+            currentCourse = normalizeCourseRow(data);
+            titleEl.textContent = currentCourse.titre;
+            descEl.textContent = currentCourse.description || "Description indisponible.";
+
+            const alreadyRead = Number(currentCourse.progression_actuelle) || 0;
+            for (let i = 0; i < alreadyRead; i += 1) {
+                readModules.add(i);
+            }
+
+            const total = currentCourse.total_etapes || currentCourse.modules.length || 1;
+            currentModuleIndex = Math.min(alreadyRead, total - 1);
+            markModuleRead(currentModuleIndex, { save: false });
+            renderCurrentModule(currentCourse);
+            stateMsg.textContent = "Utilisez les boutons pour changer de chapitre. La progression se met a jour automatiquement.";
+        }
+
+        nextModuleBtn.addEventListener("click", () => {
+            const total = currentCourse?.total_etapes || currentCourse?.modules?.length || 0;
+            if (!total) return;
+
+            if (currentModuleIndex >= total - 1) {
+                stateMsg.textContent = "Vous etes deja sur le dernier chapitre.";
+                return;
+            }
+
+            goToModule(currentModuleIndex + 1, { markRead: true });
+        });
+
+        prevModuleBtn.addEventListener("click", () => {
+            if (!currentCourse) return;
+
+            if (currentModuleIndex <= 0) {
+                stateMsg.textContent = "Vous etes deja sur le premier chapitre.";
+                return;
+            }
+
+            goToModule(currentModuleIndex - 1, { markRead: false });
+        });
+
+        loadCourse();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1562 @@
+[
+  {
+    "_id": "69e7726a223090cab4d07894",
+    "userId": "0305ea16-b47f-494a-a883-73f70aa7c7eb",
+    "name": "ProjetBinome",
+    "variables": {},
+    "secrets": {},
+    "nodes": [
+      {
+        "position": {
+          "x": 316.1499144331482,
+          "y": 172.2974721457011
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "w7d2nq8c8o31utfxbbqoa3ry",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers workflow on incoming HTTP requests",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "webhook",
+          "label": "Webhook Trigger",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "method": "all",
+            "respondType": "immediate",
+            "responseCode": 200,
+            "path": "/projet"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 550.9778363483266,
+          "y": 532.3544986226198
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "z5uavbf4p2kqdselkq9qvsz9",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 672,
+          "y": 79.5
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "hawogg3kujfwprcizlqu9x9e",
+        "type": "action",
+        "data": {
+          "description": "Executes custom JavaScript code on the input data.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "function",
+          "label": "ExtractDataSignup",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "code": "// Récupération de l'objet principal\nconst data = input;\n\n// Extraction des champs depuis le body de la requête\nconst nom = data.body.nom;\nconst email = data.body.email;\nconst password = data.body.password;\n\n// Retour des données formatées\nreturn { nom, email, password };"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 912,
+          "y": 285.5
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "epx5h1obyxwkzth71qjhyx81",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log1",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 981.9323718168508,
+          "y": 124.5825551781985
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "rixh7po20on9pdklw9kvu3h2",
+        "type": "action",
+        "data": {
+          "description": "Execute PostgreSQL operations (select, insert, update, delete)",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "postgres action",
+          "label": "InsertNewUser",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "port": 6543,
+            "schemaName": "public",
+            "connectionTimeoutMillis": 5000,
+            "host": "aws-0-eu-west-1.pooler.supabase.com",
+            "user": "postgres.zxirphsgznlgwdfxpoyj",
+            "password": "Essaad4121@@",
+            "database": "postgres",
+            "tableName": "utilisateurs",
+            "operation": "Execute SQL query",
+            "executeQueryParams": {
+              "query": "INSERT INTO public.utilisateurs (nom, email, password) VALUES (   '{{ outputs.ExtractDataSignup.success.nom }}',   '{{ outputs.ExtractDataSignup.success.email }}',   '{{ outputs.ExtractDataSignup.success.password }}' );"
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 726.4012293874546,
+          "y": 409.3743076157654
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "c2559c3db284nyg6rs7bpy8m",
+        "type": "action",
+        "data": {
+          "description": "Executes custom JavaScript code on the input data.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "function",
+          "label": "ExtractDataLogin",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "code": "// Récupération de l'objet principal\nconst data = input;\n\n// Extraction des champs depuis le body de la requête\nconst email = data.body.email;\nconst password = data.body.password;\n\n// Retour des données formatées\nreturn { email, password };"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 956.4582821706799,
+          "y": 659.6261169821572
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "ugghzz3796cetjl27uwyfxmy",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log3",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 955.3393558720625,
+          "y": 450.4608561297667
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "lts9ue1tumx35g26pfo8j91h",
+        "type": "action",
+        "data": {
+          "description": "Execute PostgreSQL operations (select, insert, update, delete)",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "postgres action",
+          "label": "CheckCredentials",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "port": 6543,
+            "schemaName": "public",
+            "connectionTimeoutMillis": 5000,
+            "host": "aws-0-eu-west-1.pooler.supabase.com",
+            "user": "postgres.zxirphsgznlgwdfxpoyj",
+            "password": "Essaad4121@@",
+            "database": "postgres",
+            "tableName": "utilisateurs",
+            "operation": "Execute SQL query",
+            "executeQueryParams": {
+              "query": "SELECT email, password, nom  FROM public.utilisateurs  WHERE email ILIKE '{{ outputs.ExtractDataLogin.success.email }}';"
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 511.22258885953636,
+          "y": 185.21415911031258
+        },
+        "width": 64,
+        "height": 68,
+        "selected": false,
+        "id": "jg34coi0uqifgeo03sly3fhj",
+        "type": "utility",
+        "data": {
+          "description": "Executes different branches based on a condition",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "if-else",
+          "label": "CheckEventType",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "true": {
+              "label": "True",
+              "isConnectable": null
+            },
+            "false": {
+              "label": "False",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "condition": "input.body.event === \"signup\""
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1156.8641215760013,
+          "y": 487.5898120578617
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "xoa1ilim97dowaj1yol2yk0x",
+        "type": "action",
+        "data": {
+          "description": "Executes custom JavaScript code on the input data.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "function",
+          "label": "ValidationFunction",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "code": "// 1. On cherche les données dans plusieurs endroits possibles\nconst checkResult = outputs.CheckCredentials;\nconst rows = checkResult.rows || (checkResult.success && checkResult.success.rows) || [];\n\n// 2. On récupère le mot de passe saisi\nconst inputPassword = outputs.ExtractDataLogin.success.password;\n\n// --- CAS 1 : Utilisateur introuvable ---\nif (rows.length === 0) {\n    return {\n        status: \"error\",\n        reason: \"user_not_found\",\n        db_debug: checkResult, // On renvoie l'objet brut pour voir ce qu'il contient\n        message: \"L'utilisateur n'a pas été trouvé dans la base.\"\n    };\n}\n\nconst user = rows[0];\n\n// --- CAS 2 : Mot de passe incorrect ---\nif (user.password !== inputPassword) {\n    return {\n        status: \"failed\",\n        reason: \"wrong_password\",\n        message: \"Mot de passe incorrect.\"\n    };\n}\n\n// --- CAS 3 : Succès ---\nreturn {\n    status: \"success\",\n    user: { nom: user.nom, email: user.email }\n};"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1326.165810739803,
+          "y": 637.9987103966228
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "jz00zbygx416xomk4nk3a76a",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log2",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1346.7283178087393,
+          "y": 435.26482138108287
+        },
+        "width": 64,
+        "height": 86,
+        "selected": false,
+        "id": "qcmjuy5r9w0adgy5otc0sw44",
+        "type": "utility",
+        "data": {
+          "description": "Multi-way branching by value. Example: value 'admin' → routes to 'admin' case, 'user' → 'user' case, else → default",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "switch",
+          "label": "RouterAuthStatus",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "case-1": {
+              "label": "case-1",
+              "isConnectable": null
+            },
+            "case-2": {
+              "label": "case-2",
+              "isConnectable": null
+            },
+            "default": {
+              "label": "default",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "cases": [],
+            "conditions": [
+              {
+                "outputId": "case-1",
+                "condition": "input.status == \"success\""
+              },
+              {
+                "outputId": "case-2",
+                "condition": "input.status == \"failed\""
+              }
+            ]
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1666.6987179806254,
+          "y": 328.4735202189051
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "cpurqj6u93rh3vui6f7n2oe7",
+        "type": "action",
+        "data": {
+          "description": "Responds to a webhook with a specific message.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "respond-to-webhook",
+          "label": "RespLoginSuccess",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "responseCode": 200,
+            "responseBody": {
+              "msg": "Connexion réussie ! Bienvenue {{ outputs.ValidationFunction.user.nom }}"
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1662.3035201760665,
+          "y": 463.8456125993184
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "kw1b5kxg1py5wtigy71zpj2y",
+        "type": "action",
+        "data": {
+          "description": "Responds to a webhook with a specific message.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "respond-to-webhook",
+          "label": "RespErrPassword",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "responseCode": 200,
+            "responseBody": {
+              "msg": "Le mot de passe saisi est incorrect. Veuillez réessayer."
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1666.4746305508827,
+          "y": 600.9757841015553
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "y4jsaw2nlj8rf75clut9la9b",
+        "type": "action",
+        "data": {
+          "description": "Responds to a webhook with a specific message.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "respond-to-webhook",
+          "label": "RespErrNotFound",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "responseCode": 200,
+            "responseBody": {
+              "msg": "Aucun compte n'est associé à cet email."
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 307.32896411032203,
+          "y": 971.6168996394149
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "qd3mnrrawhy5clbtk5b68gz5",
+        "type": "trigger",
+        "data": {
+          "description": "Triggers workflow on incoming HTTP requests",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "webhook",
+          "label": "Webhook Trigger1",
+          "inputs": {},
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "method": "all",
+            "respondType": "immediate",
+            "responseCode": 200,
+            "path": "/gestion"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 550.3631917847281,
+          "y": 1194.147384077114
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "hfhpruyfe1bkznjftvghabfn",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log4",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 515.4746886964912,
+          "y": 928.4582732127982
+        },
+        "width": 64,
+        "height": 68,
+        "selected": false,
+        "id": "dm1o319an01101w93vd54lfl",
+        "type": "utility",
+        "data": {
+          "description": "Executes different branches based on a condition",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "if-else",
+          "label": "If-Else",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "true": {
+              "label": "True",
+              "isConnectable": null
+            },
+            "false": {
+              "label": "False",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "condition": "input.body.event === \"cours\""
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 785.9032857478782,
+          "y": 825.7449748814132
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "xbbucz1wle5tcgefd6tdm1bw",
+        "type": "action",
+        "data": {
+          "description": "Executes custom JavaScript code on the input data.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "function",
+          "label": "ValidationFunctionCours",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "code": "// 1. Récupération du body\nconst data = input.body;\n\n// 2. Extraction des champs (basée sur ton log de sortie)\nconst titre = data.titre_cours; // On utilise le nom exact reçu : titre_cours\nconst description = data.description;\nconst classe = data.classe; // Tu envoies le nom de la classe ici\nconst niveau = data.niveau;\n\n// 3. Retour des données\nreturn { \n    titre, \n    description, \n    classe, \n    niveau \n};"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 769.5500786510484,
+          "y": 1047.4965158983987
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "kjsrvb49kqm493d4wy99ma7k",
+        "type": "action",
+        "data": {
+          "description": "Executes custom JavaScript code on the input data.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "function",
+          "label": "ValidationFunction",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "code": "// 1. Récupération de l'objet principal\nconst data = input.body;\n\n// 2. Extraction des champs avec les bons noms\nconst nom_classe = data.nom_classe;\nconst niveau = data.niveau;\n\n// 3. Retour des données formatées\n// On utilise les mêmes noms que dans ton JSON de sortie Webhook\nreturn { \n    nom_classe: nom_classe, \n    niveau: niveau \n};"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 931.9224979084408,
+          "y": 1275.3990015718155
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "k7ts3qrd73jy8tf3lgj9kgaz",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log5",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1007.8430329590901,
+          "y": 1148.338600682376
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "akmsxpiwx7lkkv7470p25b25",
+        "type": "action",
+        "data": {
+          "description": "Execute PostgreSQL operations (select, insert, update, delete)",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "postgres action",
+          "label": "InsertNewClasse",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "port": 6543,
+            "schemaName": "public",
+            "connectionTimeoutMillis": 5000,
+            "host": "aws-0-eu-west-1.pooler.supabase.com",
+            "user": "postgres.zxirphsgznlgwdfxpoyj",
+            "password": "Essaad4121@@",
+            "database": "postgres",
+            "tableName": "cours",
+            "operation": "Execute SQL query",
+            "executeQueryParams": {
+              "query": "INSERT INTO public.classes (nom_classe, niveau)  VALUES (   '{{ outputs.ValidationFonction.success.nom_classe}}',    '{{ outputs.ValidationFunction.success.niveau}}' );"
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 981.0091314394217,
+          "y": 1003.4136908739887
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "k27tmnhsekqldkb8opeukrpb",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log6",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 983.3314593694993,
+          "y": 754.5501009830751
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "bcmf587anxi4l4mst3m6cgtn",
+        "type": "agent",
+        "data": {
+          "description": "An AI agent that can perform tasks using nodes as tools based on user input.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "agent",
+          "label": "Agent",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "threadId": "1",
+            "systemPrompt": "### RÔLE\nTu es un expert en ingénierie pédagogique. Ta mission est de générer un contenu de cours EXHAUSTIF et de le retourner EXCLUSIVEMENT au format JSON.\n\n### DONNÉES D'ENTRÉE\n- TITRE : {{ outputs.ValidationFunctionCours.titre }}\n- NIVEAU : {{ outputs.ValidationFunctionCours.niveau }}\n- DESCRIPTION : {{ outputs.ValidationFunctionCours.description }}\n- CLASSE_NOM : {{ outputs.ValidationFunctionCours.classe }}\n- CLASSE_ID : {{ outputs.GetClasseID.success.rows[0].id }}\n\n### INSTRUCTIONS DE GÉNÉRATION (IMPORTANT)\nGénère un cours détaillé d'environ 500 mots en Markdown pour le champ \"contenu_complet\". \nTu dois IMPÉRATIVEMENT développer chaque section :\n1. Introduction & Objectifs (100 mots).\n2. Trois sections techniques (100 mots chacune avec exemples).\n3. Un Cas Pratique détaillé pour la filière {{ outputs.ValidationFunctionCours.classe }}.\n4. Un Quiz de 3 questions.\n\n### CONSIGNE DE RÉDUCTION\nGénère également une version courte (champ \"contenu_court\") de maximum 150 mots résumant l'essentiel pour un affichage rapide sur mobile.\n\n### FORMAT DE SORTIE (JSON STRICT)\nRéponds uniquement avec cet objet JSON, sans texte superflu :\n{\n  \"titre\": \"{{ outputs.ValidationFunctionCours.titre }}\",\n  \"niveau\": \"{{ outputs.ValidationFunctionCours.niveau }}\",\n  \"classe_id\": {{ outputs.GetClasseID.success.rows[0].id }},\n  \"description\": \"{{ outputs.ValidationFunctionCours.description }}\",\n  \"contenu_complet\": \"Texte de 500 mots ici...\",\n  \"contenu_court\": \"Texte de 150 mots ici...\"\n}"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1112.1391972266806,
+          "y": 910.6687388590044
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "ocmam9eqd63a618fd7xd6ucx",
+        "type": "agent-llm",
+        "data": {
+          "description": "A node that uses Google's LLM models.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "google-llm",
+          "label": "Google LLM",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "model": "gemini-flash-lite-latest",
+            "apiKey": "AIzaSyAjWwQNi0Uj139fMLNB4eCCmb3fSzc11H0"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1317.4025438400565,
+          "y": 942.1313335086883
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "zev5bt1xqgh30cys51z570pu",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log7",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1348.3156198191057,
+          "y": 786.8207641438185
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "eebwhj8fjcina1wo819ozb13",
+        "type": "action",
+        "data": {
+          "description": "Executes custom JavaScript code on the input data.",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "function",
+          "label": "CleanDataCourse",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "code": "const objet = JSON.parse(input);\nreturn objet;\n"
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1949.4087752162857,
+          "y": 647.1551861303402
+        },
+        "width": 256,
+        "height": 100,
+        "dragHandle": ".drag-handle__custom",
+        "selected": false,
+        "id": "r7fy2be56kvkd08m4knn04cd",
+        "type": "display",
+        "data": {
+          "description": "Logs the input data to the console.",
+          "showRunningStatus": false,
+          "_morphing": false,
+          "name": "media-log",
+          "label": "Log8",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": false
+            }
+          },
+          "parameters": {},
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 1696.2117939064065,
+          "y": 868.8396491916154
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "wua0vbuq6wm23edjpx7hus13",
+        "type": "action",
+        "data": {
+          "description": "Execute PostgreSQL operations (select, insert, update, delete)",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "postgres action",
+          "label": "InsertNewCourse",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "port": 6543,
+            "schemaName": "public",
+            "connectionTimeoutMillis": 5000,
+            "host": "aws-0-eu-west-1.pooler.supabase.com",
+            "user": "postgres.zxirphsgznlgwdfxpoyj",
+            "password": "Essaad4121@@",
+            "database": "postgres",
+            "tableName": "cours",
+            "operation": "Execute SQL query",
+            "executeQueryParams": {
+              "query": "INSERT INTO public.cours (titre, description, classe_id, contenu)  VALUES (   '{{ outputs.CleanDataCourse.success.titre }}',    '{{ outputs.CleanDataCourse.success.description }}',    {{ outputs.CleanDataCourse.success.classe_id }},    '{{ outputs.CleanDataCourse.success.contenu_court }}' );"
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      },
+      {
+        "position": {
+          "x": 706.9819842687149,
+          "y": 709.0459524278566
+        },
+        "width": 64,
+        "height": 64,
+        "selected": false,
+        "id": "qb153e6b3cracru73efnrr1h",
+        "type": "action",
+        "data": {
+          "description": "Execute PostgreSQL operations (select, insert, update, delete)",
+          "showRunningStatus": true,
+          "_morphing": false,
+          "name": "postgres action",
+          "label": "GetClasseID",
+          "inputs": {
+            "input": {
+              "label": "Input"
+            }
+          },
+          "outputs": {
+            "success": {
+              "label": "Success",
+              "isConnectable": null
+            },
+            "error": {
+              "label": "Error",
+              "isConnectable": null
+            }
+          },
+          "parameters": {
+            "port": 6543,
+            "schemaName": "public",
+            "connectionTimeoutMillis": 5000,
+            "replaceEmptyStringWithNull": false,
+            "selectParams": {
+              "returnAll": false
+            },
+            "insertParams": {
+              "skipOnConflict": false
+            },
+            "deleteParams": {
+              "cascade": false
+            },
+            "host": "aws-0-eu-west-1.pooler.supabase.com",
+            "user": "postgres.zxirphsgznlgwdfxpoyj",
+            "password": "Essaad4121@@",
+            "database": "postgres",
+            "tableName": "classes",
+            "operation": "Execute SQL query",
+            "executeQueryParams": {
+              "query": "SELECT id FROM public.classes  WHERE nom_classe = '{{ input.body.classe }}'  LIMIT 1;"
+            }
+          },
+          "defaultOutput": null
+        },
+        "inputs": null,
+        "outputs": null
+      }
+    ],
+    "connections": [
+      {
+        "type": "directed",
+        "id": "xy-edge__w7d2nq8c8o31utfxbbqoa3rysuccess-z5uavbf4p2kqdselkq9qvsz9input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "w7d2nq8c8o31utfxbbqoa3ry",
+        "target": "z5uavbf4p2kqdselkq9qvsz9",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__hawogg3kujfwprcizlqu9x9esuccess-epx5h1obyxwkzth71qjhyx81input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "hawogg3kujfwprcizlqu9x9e",
+        "target": "epx5h1obyxwkzth71qjhyx81",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__hawogg3kujfwprcizlqu9x9esuccess-rixh7po20on9pdklw9kvu3h2input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "hawogg3kujfwprcizlqu9x9e",
+        "target": "rixh7po20on9pdklw9kvu3h2",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__c2559c3db284nyg6rs7bpy8msuccess-ugghzz3796cetjl27uwyfxmyinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "c2559c3db284nyg6rs7bpy8m",
+        "target": "ugghzz3796cetjl27uwyfxmy",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__c2559c3db284nyg6rs7bpy8msuccess-lts9ue1tumx35g26pfo8j91hinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "c2559c3db284nyg6rs7bpy8m",
+        "target": "lts9ue1tumx35g26pfo8j91h",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__w7d2nq8c8o31utfxbbqoa3rysuccess-jg34coi0uqifgeo03sly3fhjinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "w7d2nq8c8o31utfxbbqoa3ry",
+        "target": "jg34coi0uqifgeo03sly3fhj",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__jg34coi0uqifgeo03sly3fhjtrue-hawogg3kujfwprcizlqu9x9einput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "jg34coi0uqifgeo03sly3fhj",
+        "target": "hawogg3kujfwprcizlqu9x9e",
+        "sourceHandle": "true",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__jg34coi0uqifgeo03sly3fhjfalse-c2559c3db284nyg6rs7bpy8minput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "jg34coi0uqifgeo03sly3fhj",
+        "target": "c2559c3db284nyg6rs7bpy8m",
+        "sourceHandle": "false",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__lts9ue1tumx35g26pfo8j91hsuccess-xoa1ilim97dowaj1yol2yk0xinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "lts9ue1tumx35g26pfo8j91h",
+        "target": "xoa1ilim97dowaj1yol2yk0x",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__xoa1ilim97dowaj1yol2yk0xsuccess-jz00zbygx416xomk4nk3a76ainput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "xoa1ilim97dowaj1yol2yk0x",
+        "target": "jz00zbygx416xomk4nk3a76a",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__xoa1ilim97dowaj1yol2yk0xsuccess-qcmjuy5r9w0adgy5otc0sw44input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "xoa1ilim97dowaj1yol2yk0x",
+        "target": "qcmjuy5r9w0adgy5otc0sw44",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__qcmjuy5r9w0adgy5otc0sw44case-1-cpurqj6u93rh3vui6f7n2oe7input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qcmjuy5r9w0adgy5otc0sw44",
+        "target": "cpurqj6u93rh3vui6f7n2oe7",
+        "sourceHandle": "case-1",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__qcmjuy5r9w0adgy5otc0sw44case-2-kw1b5kxg1py5wtigy71zpj2yinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qcmjuy5r9w0adgy5otc0sw44",
+        "target": "kw1b5kxg1py5wtigy71zpj2y",
+        "sourceHandle": "case-2",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__qcmjuy5r9w0adgy5otc0sw44default-y4jsaw2nlj8rf75clut9la9binput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qcmjuy5r9w0adgy5otc0sw44",
+        "target": "y4jsaw2nlj8rf75clut9la9b",
+        "sourceHandle": "default",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__qd3mnrrawhy5clbtk5b68gz5success-hfhpruyfe1bkznjftvghabfninput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qd3mnrrawhy5clbtk5b68gz5",
+        "target": "hfhpruyfe1bkznjftvghabfn",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__qd3mnrrawhy5clbtk5b68gz5success-dm1o319an01101w93vd54lflinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qd3mnrrawhy5clbtk5b68gz5",
+        "target": "dm1o319an01101w93vd54lfl",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__dm1o319an01101w93vd54lfltrue-xbbucz1wle5tcgefd6tdm1bwinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "dm1o319an01101w93vd54lfl",
+        "target": "xbbucz1wle5tcgefd6tdm1bw",
+        "sourceHandle": "true",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__dm1o319an01101w93vd54lflfalse-kjsrvb49kqm493d4wy99ma7kinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "dm1o319an01101w93vd54lfl",
+        "target": "kjsrvb49kqm493d4wy99ma7k",
+        "sourceHandle": "false",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "data": {
+          "isAnimated": false
+        },
+        "id": "xy-edge__kjsrvb49kqm493d4wy99ma7ksuccess-k7ts3qrd73jy8tf3lgj9kgazinput",
+        "source": "kjsrvb49kqm493d4wy99ma7k",
+        "target": "k7ts3qrd73jy8tf3lgj9kgaz",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__kjsrvb49kqm493d4wy99ma7ksuccess-akmsxpiwx7lkkv7470p25b25input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "kjsrvb49kqm493d4wy99ma7k",
+        "target": "akmsxpiwx7lkkv7470p25b25",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__xbbucz1wle5tcgefd6tdm1bwsuccess-k27tmnhsekqldkb8opeukrpbinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "xbbucz1wle5tcgefd6tdm1bw",
+        "target": "k27tmnhsekqldkb8opeukrpb",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__xbbucz1wle5tcgefd6tdm1bwsuccess-bcmf587anxi4l4mst3m6cgtninput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "xbbucz1wle5tcgefd6tdm1bw",
+        "target": "bcmf587anxi4l4mst3m6cgtn",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "agentConnection",
+        "id": "xy-edge__ocmam9eqd63a618fd7xd6ucxllm-bcmf587anxi4l4mst3m6cgtnllm",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "ocmam9eqd63a618fd7xd6ucx",
+        "target": "bcmf587anxi4l4mst3m6cgtn",
+        "sourceHandle": "llm",
+        "targetHandle": "llm"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__bcmf587anxi4l4mst3m6cgtnsuccess-zev5bt1xqgh30cys51z570puinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "bcmf587anxi4l4mst3m6cgtn",
+        "target": "zev5bt1xqgh30cys51z570pu",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__eebwhj8fjcina1wo819ozb13success-r7fy2be56kvkd08m4knn04cdinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "eebwhj8fjcina1wo819ozb13",
+        "target": "r7fy2be56kvkd08m4knn04cd",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__eebwhj8fjcina1wo819ozb13success-wua0vbuq6wm23edjpx7hus13input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "eebwhj8fjcina1wo819ozb13",
+        "target": "wua0vbuq6wm23edjpx7hus13",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__dm1o319an01101w93vd54lfltrue-qb153e6b3cracru73efnrr1hinput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "dm1o319an01101w93vd54lfl",
+        "target": "qb153e6b3cracru73efnrr1h",
+        "sourceHandle": "true",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__qb153e6b3cracru73efnrr1hsuccess-bcmf587anxi4l4mst3m6cgtninput",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "qb153e6b3cracru73efnrr1h",
+        "target": "bcmf587anxi4l4mst3m6cgtn",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      },
+      {
+        "type": "directed",
+        "id": "xy-edge__bcmf587anxi4l4mst3m6cgtnsuccess-eebwhj8fjcina1wo819ozb13input",
+        "data": {
+          "isAnimated": false
+        },
+        "source": "bcmf587anxi4l4mst3m6cgtn",
+        "target": "eebwhj8fjcina1wo819ozb13",
+        "sourceHandle": "success",
+        "targetHandle": "input"
+      }
+    ],
+    "status": "stopped",
+    "id": "827563df-d929-48bd-bdde-d6dd8febdc89",
+    "createdAt": 1776775786635,
+    "updatedAt": "2026-04-24T01:37:04.411Z",
+    "previousStatus": "running"
+  }
+]
